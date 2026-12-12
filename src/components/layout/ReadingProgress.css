@@ -1,0 +1,27 @@
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: var(--z-sticky);
+  pointer-events: none;
+}
+
+.reading-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-azul), var(--color-cian), var(--color-violeta));
+  border-radius: 0 0 var(--radius-full) 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear, width 0.1s linear;
+  will-change: transform, width;
+  box-shadow: var(--shadow-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress__bar {
+    transition: none;
+  }
+}

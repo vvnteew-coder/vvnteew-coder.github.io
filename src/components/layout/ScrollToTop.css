@@ -1,0 +1,48 @@
+.scroll-to-top {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-azul), var(--color-cian));
+  color: var(--color-blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.9);
+  transition: all var(--transition-base);
+  z-index: var(--z-sticky);
+  border: 2px solid transparent;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.scroll-to-top:hover {
+  background: linear-gradient(135deg, var(--color-azul-hover), var(--color-cian-hover));
+  transform: translateY(-4px) scale(1);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+}
+
+.scroll-to-top:focus-visible {
+  outline: 2px solid var(--color-azul);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .scroll-to-top {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top {
+    transition: none;
+    animation: none;
+  }
+}

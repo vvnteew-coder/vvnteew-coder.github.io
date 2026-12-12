@@ -1,0 +1,286 @@
+.article-reader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.article-reader__header {
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: var(--space-6);
+}
+
+.article-reader__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.article-reader__number {
+  background: var(--color-rojo-muy-claro);
+  color: var(--color-rojo-oscuro);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.article-reader__author {
+  color: var(--color-gris-oscuro);
+  font-weight: 500;
+}
+
+.article-reader__title {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: var(--space-3);
+  color: var(--color-negro);
+}
+
+.article-reader__subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-gris-oscuro);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.article-reader__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.article-reader__keyword {
+  background: var(--color-fondo-seccion);
+  color: var(--color-gris-texto);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid var(--color-borde);
+}
+
+.article-reader__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 6px;
+  background: var(--color-gris-claro);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.article-reader__progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-rojo-oscuro), var(--color-rojo-claro));
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.article-reader__progress-text {
+  font-size: var(--text-xs);
+  color: var(--color-gris-oscuro);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.article-reader__content {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 60vh;
+  padding-right: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-gris-texto);
+}
+
+.article-text__block {
+  margin-bottom: var(--space-5);
+}
+
+.article-text__paragraph {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article-text__heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-negro);
+  margin: var(--space-6) 0 var(--space-3);
+  line-height: 1.4;
+}
+
+.article-text__heading--h2 {
+  font-size: var(--text-2xl);
+  border-bottom: 2px solid var(--color-rojo-oscuro);
+  padding-bottom: var(--space-2);
+}
+
+.article-text__heading--h3 {
+  font-size: var(--text-xl);
+}
+
+.article-text__quote {
+  margin: var(--space-6) 0;
+  padding: var(--space-6) var(--space-8);
+  border-left: 4px solid var(--color-rojo-oscuro);
+  background: var(--color-rojo-muy-claro);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-negro-suave);
+}
+
+.article-text__quote p {
+  margin: 0;
+}
+
+.article-text__quote-author {
+  display: block;
+  margin-top: var(--space-3);
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--text-sm);
+  color: var(--color-gris-oscuro);
+  text-align: right;
+}
+
+.article-text__list {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-6);
+  list-style: none;
+}
+
+.article-text__list li {
+  position: relative;
+  padding-left: var(--space-4);
+  margin-bottom: var(--space-2);
+  line-height: 1.7;
+}
+
+.article-text__list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-rojo-oscuro);
+  font-weight: 600;
+}
+
+.article-text__table-wrapper {
+  overflow-x: auto;
+  margin: var(--space-6) 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-borde);
+}
+
+.article-text__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  background: var(--color-blanco);
+}
+
+.article-text__table th,
+.article-text__table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.article-text__table th {
+  background: var(--color-negro);
+  color: var(--color-blanco);
+  font-weight: 500;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.article-text__table tr:last-child td {
+  border-bottom: none;
+}
+
+.article-text__table tr:hover td {
+  background: var(--color-fondo-seccion);
+}
+
+.article-reader__references {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-borde);
+}
+
+.article-reader__references-title {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin-bottom: var(--space-4);
+  color: var(--color-negro);
+}
+
+.article-reader__references-list {
+  list-style: none;
+  counter-reset: ref-counter;
+}
+
+.article-reader__reference {
+  position: relative;
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-gris-texto);
+}
+
+.article-reader__reference::before {
+  counter-increment: ref-counter;
+  content: '[' counter(ref-counter) ']';
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: var(--color-rojo-oscuro);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 768px) {
+  .article-reader__title {
+    font-size: var(--text-2xl);
+  }
+
+  .article-reader__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .article-text__heading--h2 {
+    font-size: var(--text-xl);
+  }
+
+  .article-text__quote {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-base);
+  }
+
+  .article-reader__content {
+    max-height: 55vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-reader__progress-bar {
+    transition: none;
+  }
+}

@@ -1,0 +1,175 @@
+.didactic {
+  background: transparent;
+}
+
+.section--didactica {
+  background: var(--fondo-didactica);
+}
+
+.didactic__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.didactic__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.didactic__module {
+  background: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  animation: slideUp var(--transition-slow) ease both;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+}
+
+.didactic__module:hover {
+  border-color: var(--color-borde-fuerte);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.didactic__module-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.didactic__module-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-blanco);
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+}
+
+.didactic__module-title svg {
+  color: var(--color-azul);
+  flex-shrink: 0;
+}
+
+.didactic__module-description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-gris-claro);
+  line-height: 1.6;
+}
+
+.didactic__module--compact {
+  padding: var(--space-5);
+}
+
+.didactic__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+  min-width: 0;
+}
+
+.didactic__resources {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.didactic__resource-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+
+.didactic__resource-link:hover {
+  border-color: var(--color-azul);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  transform: translateX(4px);
+}
+
+.didactic__resource-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.didactic__resource-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-blanco);
+  line-height: 1.4;
+}
+
+.didactic__resource-type {
+  font-size: var(--text-xs);
+  color: var(--color-azul-claro);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.didactic__resource-external {
+  flex-shrink: 0;
+  color: var(--color-gris-medio);
+  transition: color var(--transition-fast);
+}
+
+.didactic__resource-link:hover .didactic__resource-external {
+  color: var(--color-azul-claro);
+}
+
+@media (max-width: 1024px) {
+  .didactic__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .didactic__sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .didactic__sidebar > * {
+    flex: 1;
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .didactic__module {
+    padding: var(--space-4);
+  }
+
+  .didactic__module-title {
+    font-size: var(--text-lg);
+  }
+
+  .didactic__sidebar {
+    flex-direction: column;
+  }
+
+  .didactic__sidebar > * {
+    width: 100%;
+    min-width: 0;
+  }
+}

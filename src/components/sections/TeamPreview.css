@@ -1,0 +1,138 @@
+.team-preview {
+  background: var(--color-blanco);
+}
+
+.team-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.team-preview__card {
+  background: var(--color-fondo-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  animation: slideUp var(--transition-slow) ease both;
+}
+
+.team-preview__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-gris-claro);
+}
+
+.team-preview__photo-wrapper {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.team-preview__photo {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gris-claro);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: transform var(--transition-slow);
+}
+
+.team-preview__card:hover .team-preview__photo {
+  transform: scale(1.05);
+}
+
+.team-preview__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(26, 26, 26, 0.7) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.team-preview__card:hover .team-preview__overlay {
+  opacity: 1;
+}
+
+.team-preview__view-btn {
+  width: 100%;
+  justify-content: center;
+  color: var(--color-blanco);
+  border-color: var(--color-blanco);
+}
+
+.team-preview__view-btn:hover {
+  background: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+.team-preview__info {
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+.team-preview__name {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-negro);
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+}
+
+.team-preview__role {
+  font-size: var(--text-sm);
+  color: var(--color-gris-oscuro);
+  margin: 0;
+  font-weight: 400;
+}
+
+.team-preview__cta {
+  text-align: center;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-borde);
+}
+
+.placeholder-image--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-image__text {
+  font-size: var(--text-sm);
+  color: var(--color-gris-medio);
+  font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .team-preview__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .team-preview__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .team-preview__info {
+    padding: var(--space-4);
+  }
+
+  .team-preview__name {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .team-preview__grid {
+    grid-template-columns: 1fr;
+  }
+}

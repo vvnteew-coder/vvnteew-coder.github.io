@@ -1,0 +1,134 @@
+.accordion {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-lg);
+  background: var(--color-fondo-tarjeta);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.accordion:hover {
+  border-color: var(--color-gris-medio);
+}
+
+.accordion--open {
+  border-color: var(--color-rojo);
+  box-shadow: var(--shadow-md);
+}
+
+.accordion + .accordion {
+  margin-top: var(--space-3);
+}
+
+.accordion__header {
+  width: 100%;
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-negro);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  list-style: none;
+}
+
+.accordion__header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion__header:hover {
+  background: var(--color-fondo-alt);
+}
+
+.accordion__header:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.accordion__title {
+  flex: 1;
+  padding-right: var(--space-4);
+}
+
+.accordion__icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gris-oscuro);
+  transition: transform var(--transition-base);
+  flex-shrink: 0;
+}
+
+.accordion--open .accordion__icon {
+  transform: rotate(180deg);
+  color: var(--color-rojo);
+}
+
+.accordion__content {
+  overflow: hidden;
+  transition: max-height var(--transition-spring);
+}
+
+.accordion__content-inner {
+  padding: 0 var(--space-6) var(--space-6);
+  color: var(--color-gris-texto);
+  line-height: 1.8;
+}
+
+.accordion__content-inner > * + * {
+  margin-top: var(--space-4);
+}
+
+.accordion__paragraph {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--color-gris-texto);
+}
+
+.accordion__paragraph strong {
+  color: var(--color-negro);
+  font-weight: 600;
+}
+
+.accordion__content-inner h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-negro);
+  margin-bottom: var(--space-2);
+}
+
+.accordion__content-inner p {
+  margin: 0;
+}
+
+.accordion__content-inner ul,
+.accordion__content-inner ol {
+  padding-left: var(--space-6);
+}
+
+.accordion__content-inner li {
+  margin-bottom: var(--space-2);
+}
+
+.accordion-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .accordion__header {
+    padding: var(--space-4) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .accordion__content-inner {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+}
